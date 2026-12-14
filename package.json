@@ -1,0 +1,94 @@
+{
+  "name": "log-trace-vscode",
+  "displayName": "Log Trace - Multi-File Log Merger",
+  "description": "Merge and analyze logs from multiple files with timestamp correlation, timezone support, and .gz decompression. Trace request IDs across server logs.",
+  "version": "0.1.0",
+  "publisher": "heygeppi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/heygeppi/log-trace-vscode"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Debuggers",
+    "Other"
+  ],
+  "keywords": [
+    "logs",
+    "merge",
+    "debug",
+    "timestamp",
+    "timezone",
+    "request-tracing",
+    "multi-file",
+    "log-viewer"
+  ],
+  "activationEvents": [
+    "onCommand:logTrace.mergeFiles",
+    "onCommand:logTrace.mergeWithPattern",
+    "onCommand:logTrace.traceRequest"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "logTrace.mergeFiles",
+        "title": "Log Trace: Merge Selected Files"
+      },
+      {
+        "command": "logTrace.mergeWithPattern",
+        "title": "Log Trace: Merge Files with Pattern..."
+      },
+      {
+        "command": "logTrace.traceRequest",
+        "title": "Log Trace: Trace Request ID..."
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "logTrace.mergeFiles",
+          "when": "explorerResourceIsFile",
+          "group": "logTrace"
+        },
+        {
+          "command": "logTrace.mergeWithPattern",
+          "when": "explorerResourceIsFile",
+          "group": "logTrace"
+        },
+        {
+          "command": "logTrace.traceRequest",
+          "group": "logTrace"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Log Trace",
+      "properties": {
+        "logTrace.defaultTimezone": {
+          "type": "string",
+          "default": "UTC",
+          "description": "Default timezone for log timestamps (e.g., UTC, Europe/Paris, America/New_York)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "@heygeppi/log-trace": "^0.1.3"
+  }
+}
