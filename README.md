@@ -1,8 +1,8 @@
 # Log Trace - Multi-File Log Merger for VS Code
 
-> ⚠️ **Version pré-release (v0.1.0-alpha)** — pas encore validée en production.
-> Aucune télémétrie, aucune donnée envoyée hors de ta machine.
-> Téléchargements et retours bienvenus : [ouvrir une issue](https://github.com/heygeppi/log-trace-vscode/issues).
+> ⚠️ **Preview release (v0.0.1)** — not yet validated by real users.
+> No telemetry, no data leaves your machine (local files only).
+> Downloads and feedback welcome: [open an issue](https://github.com/heygeppi/log-trace-vscode/issues).
 
 Merge and analyze logs from multiple files with timestamp correlation, timezone support, and .gz decompression.
 
@@ -43,6 +43,13 @@ Merge and analyze logs from multiple files with timestamp correlation, timezone 
 - **Common Log Format**: `11/Dec/2026:15:19:00 +0000`
 - **Syslog**: `Dec 11 15:19:00`
 - **Compressed**: `.gz` files decompressed automatically
+
+## Quality & tests
+
+- 16 automated functional tests on the merge engine (`npm test`): ISO/CLF/Syslog parsing, `.gz` decompression, corrupted `.gz` handling, missing files, CRLF, blank lines, request-ID filtering, chronological ordering across mixed timezone offsets, `Europe/Paris` display timezone.
+- Latest results: see `TESTS-RESULTAT.md` (generated on every run).
+- Not covered yet: the VS Code UI layer (command registration, virtual document) requires a VS Code instance — manual validation only.
+- Limitations: Syslog entries have no year (current year is assumed); pattern matching is a literal substring, not a regex; very large files are read fully into memory.
 
 ## Requirements
 
