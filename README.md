@@ -1,5 +1,9 @@
 # Log Trace - Multi-File Log Merger for VS Code
 
+> ⚠️ **Version pré-release (v0.1.0-alpha)** — pas encore validée en production.
+> Aucune télémétrie, aucune donnée envoyée hors de ta machine.
+> Téléchargements et retours bienvenus : [ouvrir une issue](https://github.com/heygeppi/log-trace-vscode/issues).
+
 Merge and analyze logs from multiple files with timestamp correlation, timezone support, and .gz decompression.
 
 ## Features

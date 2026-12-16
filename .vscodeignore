@@ -6,3 +6,11 @@ src/**
 **/tsconfig.json
 **/*.ts
 create-icon.py
+test-functional.js
+test/**
+article_launch_devto.md
+preparation-d9.md
+publish_devto_vscode.sh
+**/*.vsix
+.github/**
+

@@ -1,9 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import * as zlib from 'zlib';
-import { execSync } from 'child_process';
-
-// Re-export types from the npm package if available, otherwise define locally
 export interface LogEntry {
   source: string;
   timestamp: string;
@@ -28,15 +25,18 @@ export class LogTrace {
       try {
         const content = await this.readFile(filePath);
         const lines = content.split('\n');
-        
-        for (const line of lines) {
+
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          // Skip blank lines (trailing newline at end of file produces one)
+          if (line.length === 0) { continue; }
           if (!pattern || line.includes(pattern)) {
             const ts = this.extractTimestamp(line);
             const formattedTs = ts ? this.formatTimestamp(ts) : '???';
             results.push({
               source: path.basename(filePath),
               timestamp: formattedTs,
-              line: line.trim()
+              line
             });
           }
         }
@@ -45,13 +45,9 @@ export class LogTrace {
       }
     }
 
-    // Sort by timestamp
-    results.sort((a, b) => {
-      if (a.timestamp === '???' && b.timestamp === '???') return 0;
-      if (a.timestamp === '???') return 1;
-      if (b.timestamp === '???') return -1;
-      return a.timestamp.localeCompare(b.timestamp);
-    });
+    // Sort by UTC instant (ISO strings with differing offsets cannot be compared lexicographically)
+    const epoch = (ts: string): number => (ts === '???' ? Number.POSITIVE_INFINITY : new Date(ts).getTime());
+    results.sort((a, b) => epoch(a.timestamp) - epoch(b.timestamp));
 
     return results;
   }

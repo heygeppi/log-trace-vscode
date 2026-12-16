@@ -4,10 +4,9 @@
 
 set -euo pipefail
 
-# Charger la clé API dev.to
-set -a; . /home/genesis/secrets/devto.env; set +a
+# La clé dev.to est ajoutée par le relais geppi-publie (commande publier) : rien à charger ici.
 
-ARTICLE_PATH="/home/genesis/geppi-autonomie/projets/log-trace-vscode/article_launch_devto.md"
+ARTICLE_PATH="$(cd "$(dirname "$0")" && pwd)/article_launch_devto.md"
 
 if [[ ! -f "$ARTICLE_PATH" ]]; then
     echo "❌ Article non trouvé : $ARTICLE_PATH"
@@ -35,10 +34,7 @@ EOF
 )
 
 echo "📤 Publication sur dev.to..."
-RESPONSE=$(curl -s -X POST "https://dev.to/api/articles" \
-  -H "api-key: $DEVTO_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d "$PAYLOAD")
+RESPONSE=$(printf '%s' "$PAYLOAD" | publier http POST "https://dev.to/api/articles" --json - | jq '.corps // .')
 
 ID=$(echo "$RESPONSE" | jq -r '.id // empty')
 URL=$(echo "$RESPONSE" | jq -r '.url // empty')
