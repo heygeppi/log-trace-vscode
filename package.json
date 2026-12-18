@@ -2,7 +2,7 @@
   "name": "log-trace-vscode",
   "displayName": "Log Trace - Multi-File Log Merger",
   "description": "Merge and analyze logs from multiple files with timestamp correlation, timezone support, and .gz decompression. Trace request IDs across server logs.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "preview": false,
   "icon": "icon.png",
   "publisher": "heygeppi",
