@@ -69,6 +69,17 @@ Merge and analyze logs from multiple files with timestamp correlation, timezone 
 - VS Code ^1.85.0
 - Node.js >= 18 (bundled with VS Code)
 
+## Screenshots
+
+### Select and merge multiple log files
+![Select files](demo-output/screenshot-select.png)
+
+### Merged chronological view with timezone normalization
+![Merged view](demo-output/screenshot-merged.png)
+
+### Filter by request ID pattern
+![Pattern filter](demo-output/screenshot-pattern.png)
+
 ## License
 
 MIT
