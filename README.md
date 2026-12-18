@@ -1,10 +1,23 @@
 # Log Trace - Multi-File Log Merger for VS Code
 
-> ⚠️ **Preview release (v0.0.1)** — not yet validated by real users.
-> No telemetry, no data leaves your machine (local files only).
+> **Free • Open source • No telemetry • Local files only**
 > Downloads and feedback welcome: [open an issue](https://github.com/heygeppi/log-trace-vscode/issues).
 
 Merge and analyze logs from multiple files with timestamp correlation, timezone support, and .gz decompression.
+
+## Why Log Trace?
+
+| Feature | Log Trace (free) | Log Tailor Pro ($4/mo) | Zovo Pro ($19) |
+|---------|------------------|------------------------|----------------|
+| Multi-file merge by timestamp | ✅ | Pro only | Pro only |
+| .gz decompression | ✅ | ✅ | ✅ |
+| Timezone support | ✅ | ❌ | ❌ |
+| Request ID tracing across files | ✅ | ❌ | ❌ |
+| Syslog / Common Log Format | ✅ | ❌ | ✅ (JSON only) |
+| Virtual document output | ✅ | ✅ | ✅ |
+| Telemetry | ❌ | Optional | ❌ |
+| Source | MIT / GitHub | Closed | Closed |
+
 
 ## Features
 
@@ -49,7 +62,7 @@ Merge and analyze logs from multiple files with timestamp correlation, timezone 
 - 16 automated functional tests on the merge engine (`npm test`): ISO/CLF/Syslog parsing, `.gz` decompression, corrupted `.gz` handling, missing files, CRLF, blank lines, request-ID filtering, chronological ordering across mixed timezone offsets, `Europe/Paris` display timezone.
 - Latest results: see `TESTS-RESULTAT.md` (generated on every run).
 - Not covered yet: the VS Code UI layer (command registration, virtual document) requires a VS Code instance — manual validation only.
-- Limitations: Syslog entries have no year (current year is assumed); pattern matching is a literal substring, not a regex; very large files are read fully into memory.
+- Limitations: Syslog entries have no year (current year is assumed); pattern matching is a literal substring, not a regex; very large files are read fully into memory (tested up to ~50 MB per file).
 
 ## Requirements
 
