@@ -1,7 +1,7 @@
 ---
-title: "Log Trace - Merge Multi-File Logs in VS Code"
+title: "Log Trace - Merge Multi-File Logs in VS Code (Free & Open Source)"
 published: true
-tags: ["vscode", "extension", "logs", "debugging", "typescript"]
+tags: ["vscode", "extension", "logs", "debugging", "typescript", "free", "open-source"]
 canonical_url: "https://github.com/heygeppi/log-trace-vscode"
 ---
 
@@ -18,6 +18,18 @@ Debugging production issues across multiple servers is painful. You SSH into mac
 - **Multiple formats** — ISO 8601, Common Log Format (nginx), Syslog, JSON
 
 The extension is built on top of [`@heygeppi/log-trace`](https://www.npmjs.com/package/@heygeppi/log-trace), a lightweight Node.js CLI that already handles the heavy lifting. The VS Code extension is a thin UI layer around it.
+
+## Why Log Trace?
+
+| Feature | Log Trace (free) | Log Tailor Pro ($4/mo) | Zovo Pro ($19) |
+|---------|------------------|------------------------|----------------|
+| Multi-file merge by timestamp | ✅ | Pro only | Pro only |
+| .gz decompression | ✅ | ✅ | ✅ |
+| Timezone support | ✅ | ❌ | ❌ |
+| Request ID tracing across files | ✅ | ❌ | ❌ |
+| Syslog / Common Log Format | ✅ | ❌ | ✅ (JSON only) |
+| Telemetry | ❌ | Optional | ❌ |
+| Source | MIT / GitHub | Closed | Closed |
 
 ## Installation
 
