@@ -2,10 +2,35 @@
 """Publie l'article de lancement log-trace-vscode sur dev.to via l'API D-6."""
 
 import json
+import os
 import re
 import subprocess
 import sys
-import os
+
+# Charge la clé API dev.to depuis un fichier .env si présent (~/secrets/devto.env
+# ou DEVTO_ENV_FILE). Le relais `publier` devrait fonctionner sans .env ; ce
+# fichier est un secours pour l'usage manuel. Aucune valeur de secret n'est
+# affichée.
+ENV_FILE = os.environ.get("DEVTO_ENV_FILE") or os.path.expanduser("~/secrets/devto.env")
+
+
+def load_devto_env():
+    if not os.path.exists(ENV_FILE):
+        return False
+    with open(ENV_FILE, "r", encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, _, value = line.partition("=")
+            if key.strip() == "DEVTO_API_KEY":
+                os.environ["DEVTO_API_KEY"] = value.strip().strip('"').strip("'")
+                return True
+    return False
+
+
+if os.environ.get("DEVTO_API_KEY") is None and not load_devto_env():
+    print(f"⚠️  Clé dev.to non trouvée dans {ENV_FILE} — le relais `publier` peut suffire.")
 
 ARTICLE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "article_launch_devto.md")
 

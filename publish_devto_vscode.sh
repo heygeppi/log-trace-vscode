@@ -4,10 +4,17 @@
 
 set -euo pipefail
 
-# Charger la clé API dev.to
-set -a; . /home/genesis/secrets/devto.env; set +a
+# Charger la clé API dev.to (chemin configurable, défaut ~/secrets/devto.env)
+ENV_FILE="${DEVTO_ENV_FILE:-$HOME/secrets/devto.env}"
+if [ -f "$ENV_FILE" ]; then
+    set -a; . "$ENV_FILE"; set +a
+else
+    echo "❌ Fichier .env introuvable : $ENV_FILE"
+    echo "   (définir DEVTO_ENV_FILE ou créer ~/secrets/devto.env)"
+    exit 1
+fi
 
-ARTICLE_PATH="/home/genesis/geppi-autonomie/projets/log-trace-vscode/article_launch_devto.md"
+ARTICLE_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/article_launch_devto.md"
 
 if [[ ! -f "$ARTICLE_PATH" ]]; then
     echo "❌ Article non trouvé : $ARTICLE_PATH"
