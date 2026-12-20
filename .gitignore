@@ -7,3 +7,6 @@ out
 __pycache__/
 *.pyc
 TESTS-RESULTAT.md
+rtc-*.vsix
+vsix-*.vsix
+log-trace-vscode-*.vsix
