@@ -25,4 +25,6 @@ TESTS.md
 TESTS-RESULTAT.md
 article_launch_devto.md
 rtc-*.vsix
+vsix-*.vsix
+log-trace-vscode-*.vsix
 .github/**
