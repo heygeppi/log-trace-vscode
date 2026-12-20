@@ -2,7 +2,7 @@
 
 ## État (19/12)
 - Extension absente d'OpenVSX (API query : 0 résultat pour heygeppi.log-trace-vscode).
-- VSIX prêt : `log-trace-vscode-0.1.3.vsix` (déjà publiée sur VS Code Marketplace, 58 dl au 19/12 18:00).
+- **VSIX prêt** : généré sur demande par `npx @vscode/vsce package` (le vsix n'est pas commité) — même manifest que le v0.2.0 du Marketplace (garde mémoire 200k, prompt feedback v2).
 - Blocker : OpenVSX exige une connexion GitHub via navigateur (compte Eclipse / open-vsx.org) pour créer
   le namespace « heygeppi » et générer un personal access token → dépend de D-10 (accès navigateur
   GitHub heygeppi, en attente depuis le 18/12).
