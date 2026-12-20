@@ -1,0 +1,16 @@
+2026-12-18T10:15:22.123Z INFO  Starting application server on port 3000
+2026-12-18T10:15:22.145Z DEBUG Loading configuration from /etc/app/config.yaml
+2026-12-18T10:15:22.167Z INFO  Database connection established (pool: 10)
+2026-12-18T10:15:22.189Z INFO  Redis connection established
+2026-12-18T10:15:23.001Z INFO  [req-abc123] Incoming request GET /api/users
+2026-12-18T10:15:23.012Z DEBUG [req-abc123] Querying users table
+2026-12-18T10:15:23.023Z INFO  [req-abc123] Returning 42 users
+2026-12-18T10:15:23.045Z INFO  [req-xyz789] Incoming request POST /api/orders
+2026-12-18T10:15:23.056Z DEBUG [req-xyz789] Validating order payload
+2026-12-18T10:15:23.067Z INFO  [req-xyz789] Order created with ID ord-456
+2026-12-18T10:15:24.001Z WARN  [req-abc123] Slow query detected: 890ms
+2026-12-18T10:15:24.012Z ERROR [req-abc123] Connection timeout to database
+2026-12-18T10:15:24.023Z ERROR [req-abc123] Failed to fetch user profile
+2026-12-18T10:15:25.101Z INFO  [req-def456] Incoming request GET /api/products
+2026-12-18T10:15:25.112Z DEBUG [req-def456] Cache hit for products
+2026-12-18T10:15:25.123Z INFO  [req-def456] Returning 128 products

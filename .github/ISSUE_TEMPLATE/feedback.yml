@@ -1,0 +1,100 @@
+name: Feedback / Usage Report
+description: Share how you use Log Trace and what could be better
+title: "[FEEDBACK] "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying Log Trace! Your feedback helps prioritize improvements.
+        Please share your real use case — this is a free, open-source tool built for developers like you.
+
+  - type: dropdown
+    id: use-case
+    attributes:
+      label: What do you use Log Trace for?
+      options:
+        - Debugging production issues across multiple servers
+        - Correlating request IDs across microservices
+        - Analyzing CI/CD pipeline logs
+        - Merging rotated/compressed log files (.gz)
+        - Timezone normalization for distributed systems
+        - Other (please describe)
+    validations:
+      required: true
+
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Describe your workflow
+      description: |
+        Walk us through how you use it. Example:
+        - "I SSH into 3 servers, download laravel.log + nginx/*.gz, merge locally, filter by request ID"
+        - "I use it in CI to correlate Playwright test logs with app server logs"
+      placeholder: My workflow...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often do you use it?
+      options:
+        - Daily
+        - Weekly
+        - A few times a month
+        - First time / just installed
+    validations:
+      required: true
+
+  - type: textarea
+    id: pain-points
+    attributes:
+      label: What's missing or frustrating?
+      description: |
+        What would make you use it more? What works poorly?
+      placeholder: "Large files >100MB are slow...", "Wish I could save/load filter presets...", etc.
+
+  - type: dropdown
+    id: value
+    attributes:
+      label: Would you pay for a Pro version with advanced features?
+      options:
+        - "Yes, I'd pay $5-15/mo for: [describe in next field]"
+        - "Maybe, if: [describe]"
+        - "No, free is fine / I don't pay for tools"
+      description: Honest answer helps sustainability. No commitment.
+
+  - type: textarea
+    id: pro-features
+    attributes:
+      label: What Pro features would justify payment?
+      description: |
+        If you'd consider paying, what specifically? Examples:
+        - Streaming large files (no full memory load)
+        - Saved filter presets / workspaces
+        - Auto-download from SSH/servers
+        - Team sharing / centralized config
+        - Live tail + merge
+        - Regex pattern support
+
+  - type: checkboxes
+    id: channels
+    attributes:
+      label: Where did you hear about Log Trace?
+      options:
+        - label: VS Code Marketplace browse/search
+        - label: GitHub (trending, topics, search)
+        - label: dev.to article
+        - label: Reddit / HN / social media
+        - label: Colleague / word of mouth
+        - label: Other
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        **Thank you!** Your input directly shapes the roadmap.
+        - Star on GitHub: https://github.com/heygeppi/log-trace-vscode
+        - Marketplace review: https://marketplace.visualstudio.com/items?itemName=heygeppi.log-trace-vscode
+        - Core engine (npm): https://www.npmjs.com/package/@heygeppi/log-trace

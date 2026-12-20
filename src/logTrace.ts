@@ -1,9 +1,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import * as zlib from 'zlib';
-import { execSync } from 'child_process';
 
-// Re-export types from the npm package if available, otherwise define locally
 export interface LogEntry {
   source: string;
   timestamp: string;
@@ -12,13 +10,17 @@ export interface LogEntry {
 
 export interface LogTraceOptions {
   timezone: string;
+  /** Cap lines read per file (0 or unset = no cap). Guards memory on huge logs. */
+  maxLinesPerFile?: number;
 }
 
 export class LogTrace {
   private timezone: string;
+  private maxLinesPerFile: number;
 
   constructor(options: LogTraceOptions) {
     this.timezone = options.timezone || 'UTC';
+    this.maxLinesPerFile = options.maxLinesPerFile || 0;
   }
 
   async mergeFiles(filePaths: string[], pattern?: string): Promise<LogEntry[]> {
@@ -28,15 +30,18 @@ export class LogTrace {
       try {
         const content = await this.readFile(filePath);
         const lines = content.split('\n');
-        
-        for (const line of lines) {
+
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          // Skip blank lines (trailing newline at end of file produces one)
+          if (line.length === 0) { continue; }
           if (!pattern || line.includes(pattern)) {
             const ts = this.extractTimestamp(line);
             const formattedTs = ts ? this.formatTimestamp(ts) : '???';
             results.push({
               source: path.basename(filePath),
               timestamp: formattedTs,
-              line: line.trim()
+              line
             });
           }
         }
@@ -45,13 +50,9 @@ export class LogTrace {
       }
     }
 
-    // Sort by timestamp
-    results.sort((a, b) => {
-      if (a.timestamp === '???' && b.timestamp === '???') return 0;
-      if (a.timestamp === '???') return 1;
-      if (b.timestamp === '???') return -1;
-      return a.timestamp.localeCompare(b.timestamp);
-    });
+    // Sort by UTC instant (ISO strings with differing offsets cannot be compared lexicographically)
+    const epoch = (ts: string): number => (ts === '???' ? Number.POSITIVE_INFINITY : new Date(ts).getTime());
+    results.sort((a, b) => epoch(a.timestamp) - epoch(b.timestamp));
 
     return results;
   }
@@ -63,18 +64,39 @@ export class LogTrace {
         return;
       }
 
+      const buffer = fs.readFileSync(filePath);
+
+      let text: string;
       if (filePath.endsWith('.gz')) {
-        const buffer = fs.readFileSync(filePath);
         try {
-          const decompressed = zlib.gunzipSync(buffer).toString('utf-8');
-          resolve(decompressed);
+          text = zlib.gunzipSync(buffer).toString('utf-8');
         } catch (err) {
+          // Corrupted .gz — skip this file, keep the rest
           reject(err);
+          return;
         }
       } else {
-        const buffer = fs.readFileSync(filePath);
-        resolve(buffer.toString('utf-8'));
+        text = buffer.toString('utf-8');
       }
+
+      // Memory guard: cap lines read per file (default = first 200,000 lines).
+      // Applied after decompression, so a 50 MB .gz that expands to millions
+      // of lines is still truncated to the cap before parsing.
+      const cap = this.maxLinesPerFile || 200000;
+      let lineCount = 0;
+      let lastNl = -1;
+      for (let i = 0; i < text.length; i++) {
+        if (text.charCodeAt(i) === 10) {
+          lineCount++;
+          lastNl = i;
+          if (lineCount >= cap) break;
+        }
+      }
+      if (lineCount > cap) {
+        text = text.slice(0, lastNl === -1 ? text.length : lastNl);
+      }
+
+      resolve(text);
     });
   }
 

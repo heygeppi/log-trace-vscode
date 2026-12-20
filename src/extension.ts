@@ -1,6 +1,8 @@
 import * as vscode from 'vscode';
 import { LogTrace } from './logTrace';
 
+const FEEDBACK_INTERVAL = 15; // ask again every N uses after the first prompt
+
 export function activate(context: vscode.ExtensionContext) {
   console.log('Log Trace extension activated');
 
@@ -82,17 +84,41 @@ export function activate(context: vscode.ExtensionContext) {
       }
 
       // Create virtual document
-      const content = results.map(r => 
+      const content = results.map(r =>
         `[${r.timestamp}] [${r.source}] ${r.line}`
       ).join('\n');
 
+      // Stable copy affordance: append a copy command block so power users can pipe the result to files
+      const copyHint = results.length > 0
+        ? `\n\n---\nTip: Ctrl+Shift+C / Cmd+Shift+C copies the merged view. For large results, save it as a new file via File > Save As.`
+        : '';
       const doc = await vscode.workspace.openTextDocument({
-        content,
+        content: content + copyHint,
         language: 'log'
       });
       await vscode.window.showTextDocument(doc, { preview: false });
       
       vscode.window.showInformationMessage(`Log Trace: Found ${results.length} matching lines`);
+
+      // Gentle prompt for feedback (first time after 3 uses, then every FEEDBACK_INTERVAL uses)
+      const feedbackState = context.globalState.get<{ count: number; askedAt: number; nextAskAt: number; asked: boolean }>('logTrace.feedback') || { count: 0, askedAt: 0, nextAskAt: 3, asked: false };
+      feedbackState.count++;
+      // Ask on the 3rd use, then again every FEEDBACK_INTERVAL uses; in between, stay quiet.
+      const shouldAsk = feedbackState.count === 3 ||
+        (feedbackState.count > 3 && (feedbackState.count - 3) % FEEDBACK_INTERVAL === 0);
+      if (shouldAsk) {
+        feedbackState.askedAt = feedbackState.count;
+        const choice = await vscode.window.showInformationMessage(
+          'Log Trace: thanks for merging your logs! If this saves you time, a ⭐ on GitHub or a quick Marketplace review would help others find it. What do you use it for?',
+          'Open GitHub Issue', 'Marketplace Review', 'Not now'
+        );
+        if (choice === 'Open GitHub Issue') {
+          vscode.env.openExternal(vscode.Uri.parse('https://github.com/heygeppi/log-trace-vscode/issues/new?template=feedback.yml'));
+        } else if (choice === 'Marketplace Review') {
+          vscode.env.openExternal(vscode.Uri.parse('https://marketplace.visualstudio.com/items?itemName=heygeppi.log-trace-vscode&ssr=false#review-details'));
+        }
+      }
+      await context.globalState.update('logTrace.feedback', feedbackState);
     });
   }
 
